@@ -9,7 +9,7 @@ Enunciado oficial: <https://especialistacase.netlify.app/>
 |---|---|
 | 🌐 **Site com o case completo** | <https://isageromel.github.io/case-excelencia-operacional-ia/> |
 | 💬 **Lia, a assistente em funcionamento** | No site: botão **"Converse com a Lia"** (Etapa 4) |
-| 📋 **Kanban da implantação** | GitHub Projects deste repositório · conteúdo-fonte em [`kanban/`](kanban/) |
+| 📋 **Kanban da implantação** | <https://github.com/users/isageromel/projects/1> (visões **Por status** e **Por fase**) · conteúdo-fonte em [`kanban/`](kanban/) |
 
 ---
 
@@ -160,7 +160,51 @@ flowchart TD
 | **2 · Banco inteiro** | Somar o mesmo motivo entre BUs (264 temas) → os **53 de maior impacto** (20%) → separar os que aparecem em **2 ou mais BUs** | **36 compartilhados** (58,4%) + **17 exclusivos** (27,8%; 7 já são foco na própria BU e 10 ficam em observação) |
 | **Cruzamento** | Tema entre os 36 compartilhados **e** foco em 2 ou mais BUs. Não é uma interseção simples entre 44 e 36 | **11 temas** |
 
-Dos 36 compartilhados, quantos são foco em quantas BUs: 16 em nenhuma, 9 em 1, 7 em 2, 3 em 3 e 1 em 4. Os 11 são os que aparecem em 2 ou mais.
+### Como se chega aos 44 motivos (Análise 1, passo a passo)
+
+Em cada uma das 8 BUs, separadamente:
+
+1. **Calcular o impacto** de cada motivo da BU (seção 3).
+2. **Ordenar** do maior para o menor impacto.
+3. **Separar os 20% de maior impacto**, com arredondamento para cima. Exemplo: APP Cartões tem 112 motivos, e 20% de 112 = 22,4, que vira 23.
+4. **Dentro desses 20%, descer a lista** somando os não resolvidos e a insatisfação, e parar quando as duas somas passarem de **50% do total da BU**. Os motivos selecionados até esse ponto são os **motivos de foco** da BU. Em Cartões Múltiplos, que não tem CSAT, a regra usa só os não resolvidos.
+
+| BU | Motivos | 20% de maior impacto | **Motivos de foco** | Parte dos não resolvidos da BU | Parte da insatisfação da BU |
+|---|---:|---:|---:|---:|---:|
+| APP Cartões | 112 | 23 | **8** | 51,4% | 54,4% |
+| Consignado | 125 | 25 | **9** | 50,3% | 53,5% |
+| Conta Digital | 98 | 20 | **5** | 54,6% | 54,4% |
+| Crédito Folha | 46 | 10 | **6** | 51,9% | 54,4% |
+| Crédito Pessoal | 53 | 11 | **4** | 58,4% | 65,8% |
+| Investimentos | 6 | 2 | **2** | 83,1% | 61,7% |
+| Seguros | 16 | 4 | **2** | 75,8% | 59,0% |
+| Cartões Múltiplos | 87 | 18 | **8** | 52,0% | sem CSAT |
+| **Total** | **543** | **113** | **44** | **≈ 75 mil = 54,6% dos 137.290** | |
+
+A soma das 8 BUs dá os **44 motivos de foco**. Em algumas BUs o corte passa bem de 50% (Investimentos, Seguros). Isso acontece porque elas têm poucos motivos, e um único motivo já pesa muito.
+
+### Como se chega aos 36 temas compartilhados (Análise 2, passo a passo)
+
+Agora olhando o banco inteiro, sem separar por BU:
+
+1. **Juntar o mesmo motivo de todas as BUs** num "tema". Exemplo: "Cópia de Contrato" aparece em 5 BUs e vira um único tema com 34.548 atendimentos. As 543 linhas viram **264 temas**.
+2. **Calcular o impacto** de cada tema em relação ao banco todo.
+3. **Separar os 20% de maior impacto:** 20% de 264 = 52,8, que vira **53 temas**.
+4. **Dividir os 53 em dois grupos:**
+   - aparecem em **2 ou mais BUs** → **36 temas compartilhados** (58,4% dos não resolvidos);
+   - aparecem em **uma só BU** → **17 temas exclusivos** (27,8%). Desses 17, 7 já entraram como foco na própria BU pela Análise 1, e 10 ficam em observação.
+
+**Por que separar compartilhados de exclusivos?** Um tema presente em várias BUs permite uma **solução compartilhada**: o mesmo roteiro, a mesma automação e a mesma Lia, adaptados a cada BU. Um tema exclusivo é tratado no plano da própria BU.
+
+### Como se chega aos 11 temas (o cruzamento)
+
+O 44 e o 36 não se cruzam diretamente, porque medem coisas diferentes:
+- os **44 são motivos dentro de cada BU**: o mesmo assunto em duas BUs conta duas vezes;
+- os **36 são temas do banco**: cada assunto conta uma vez.
+
+O critério é: **o tema está entre os 36 compartilhados e foi escolhido como foco em pelo menos 2 BUs** na Análise 1. Ou seja, as duas análises, feitas de forma independente, apontam para ele.
+
+Dos 36 compartilhados, quantos são foco em quantas BUs: 16 em nenhuma, 9 em 1, 7 em 2, 3 em 3 e 1 em 4. Os **11** são os que aparecem em 2 ou mais (7 + 3 + 1).
 
 **Os 11 temas estratégicos**
 
@@ -242,12 +286,12 @@ O agrupamento é uma **interpretação** da necessidade do cliente. Três proces
 ### Como a Lia usa a base
 
 ```mermaid
-flowchart LR
-    P[Planilha do case] -->|métricas por tema| K[Base de conhecimento<br/>12 assuntos: o que fazer,<br/>volume, resolução, CSAT,<br/>nível de cuidado]
-    K --> PR[Prompt da Lia<br/>montado no servidor]
-    R[Regras: tom, identidade,<br/>limites, fontes permitidas] --> PR
-    D[Dados fictícios do cliente<br/>Ana, Bruno, Carla ou não verificado] --> PR
-    PR --> M[Modelo Claude Opus 5.5]
+flowchart TD
+    P["📊 Planilha do case"] --> K["📚 Base de conhecimento<br/>12 assuntos: o que fazer, volume,<br/>resolução, CSAT e nível de cuidado"]
+    K --> PR["📝 Prompt da Lia<br/>montado no servidor"]
+    R["📏 Regras<br/>tom, identidade, limites<br/>e fontes permitidas"] --> PR
+    D["👤 Dados fictícios do cliente<br/>Ana, Bruno, Carla<br/>ou não verificado"] --> PR
+    PR --> M["🤖 Modelo Claude Opus 5.5"]
 ```
 
 - **A base de conhecimento é inserida inteira no contexto** do modelo a cada conversa. **Não é RAG** (busca em documentos): os 12 assuntos cabem com folga, e assim a Lia não "esquece" nenhum. A base fica no código do servidor, não em um banco de dados, e nenhuma conversa é gravada.
@@ -277,12 +321,22 @@ Ações que não passam são **descartadas** e registradas no log do servidor. N
 ## 9. Arquitetura e segurança
 
 ```mermaid
-flowchart LR
-    U[Navegador<br/>site no GitHub Pages<br/>sem nenhuma chave] -->|mensagens + cliente escolhido| S[Servidor intermediário<br/>Supabase Edge Function 'lia']
-    S -->|prompt montado no servidor| A[API da Anthropic<br/>Claude Opus 5.5]
-    A -->|texto + ações pedidas| S
-    S -->|ações validadas<br/>+ máscara de números| U
+flowchart TD
+    U["🌐 Navegador<br/>site no GitHub Pages<br/>(sem nenhuma chave)"]
+    S["🔒 Servidor intermediário<br/>Supabase Edge Function 'lia'<br/>(guarda a chave)"]
+    A["🤖 API da Anthropic<br/>Claude Opus 5.5"]
+    U -- "1 · envia as mensagens<br/>e o cliente escolhido" --> S
+    S -- "2 · monta o prompt<br/>e chama o modelo" --> A
+    A -- "3 · devolve texto<br/>e ações pedidas" --> S
+    S -- "4 · valida as ações, mascara<br/>números e responde" --> U
 ```
+
+| Passo | O que acontece |
+|---|---|
+| 1 | O navegador envia só as mensagens e qual cliente fictício foi escolhido. Ele não tem chave nem prompt |
+| 2 | O servidor monta o prompt (regras + base de conhecimento + dados do cliente) e chama a API com a chave guardada em segredo |
+| 3 | O modelo devolve o texto e as ações que gostaria de executar, em formato estruturado |
+| 4 | O servidor confere cada ação contra os dados do cliente, mascara números sensíveis digitados e devolve a resposta |
 
 **Por que um servidor e não a chave na página:** qualquer pessoa pode ler o código de uma página. Se a chave da API estivesse ali, poderia ser copiada e usada para qualquer coisa. No servidor, a chave fica em um segredo, e quem chama só escolhe o cliente fictício e manda as mensagens. Não dá para trocar o prompt nem usar a chave para outro fim.
 
@@ -425,7 +479,7 @@ flowchart LR
 - **Ordem de implantação:** robustez, complexidade, esforço, risco e dependências, avaliados na preparação com as áreas.
 - **Indicadores:** resolução no 1º contato, recontato em 7 dias (novo indicador), CSAT e volume do motivo.
 
-O **Kanban** no GitHub Projects detalha o plano em atividades. Cada uma tem fase, prioridade, área responsável, dependências, riscos, entregável, critério de aceite e indicador de sucesso. Ver [`kanban/`](kanban/).
+O **[Kanban no GitHub Projects](https://github.com/users/isageromel/projects/1)** detalha o plano em 26 atividades, com duas visões: **Por status** (A fazer, Em andamento, Feito) e **Por fase** (as 5 fases do plano). Cada uma tem fase, prioridade, área responsável, dependências, riscos, entregável, critério de aceite e indicador de sucesso. Ver [`kanban/`](kanban/).
 
 ---
 
