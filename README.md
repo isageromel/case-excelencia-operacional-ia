@@ -73,8 +73,8 @@ Elas concordam em **11 temas**, que concentram **30,9% dos casos não resolvidos
 | 2 · AS IS × TO BE | Site, Etapa 2 · seção [7](#7-jornadas-as-is--to-be) |
 | 3 · Desenho do assistente com LLM | Site, Etapa 3 · seção [8](#8-a-lia-desenho-e-funcionamento) |
 | 4 · Integração com a API da Anthropic | Site, Etapa 4 · [`supabase/functions/lia/index.ts`](supabase/functions/lia/index.ts) · seções [9](#9-arquitetura-e-segurança) e [10](#10-testes) |
-| 5 · Artefato e hospedagem open source | Este repositório + GitHub Pages · seção [12](#12-plano-de-90-dias-e-governança) |
-| Bônus · Kanban | GitHub Projects · [`kanban/`](kanban/) |
+| 5 · Artefato e hospedagem open source | Este repositório + [site no GitHub Pages](https://isageromel.github.io/case-excelencia-operacional-ia/) · seções [12](#12-plano-de-90-dias-e-governança) e [18](#18-estrutura-do-repositório) |
+| Bônus · Kanban | [GitHub Projects](https://github.com/users/isageromel/projects/1) · [`kanban/`](kanban/) |
 
 O site foi construído com **divulgação progressiva** e tem quatro níveis de leitura:
 
@@ -344,7 +344,7 @@ flowchart TD
 
 | Item | Valor | Por quê |
 |---|---|---|
-| Modelo | `claude-opus-5-5` | Modelo atual da linha Opus |
+| Modelo | `claude-opus-5-5` | Prioridade a seguir regras com precisão (não inventar, validar identidade). Com cache e esforço baixo, o custo ficou em centavos por conversa. Um modelo menor é uma otimização a testar **com os mesmos 34 cenários** antes de trocar |
 | SDK | `@anthropic-ai/sdk@1.14.0`, versão fixa | Versão estável mais recente (24/11/2026); fixar evita mudança inesperada |
 | Esforço (`effort`) | `low` | Atendimento pede respostas curtas e rápidas; o padrão do modelo é `medium` |
 | Saída estruturada | `output_config.format` com esquema JSON | Texto e ações chegam separados: a página nunca interpreta texto livre |
@@ -566,6 +566,9 @@ Os scripts usam por padrão a planilha de [`dados_originais/`](dados_originais/)
 - A robustez dos 11 temas vale para os 9 cenários testados.
 - A referência de ganho não separa processo, automação e IA.
 - Os testes medem comportamento em ambiente simulado, não efeito no negócio.
+- **O avaliador automático usa o mesmo modelo da Lia**, o que pode gerar viés a favor dela. Mitigação adotada: critérios objetivos por cenário, dados do cliente entregues ao avaliador, 8 cenários *holdout* e revisão manual de todas as respostas. Em produção, recomenda-se amostragem com avaliação humana independente.
+- **34 cenários × 3 é uma bateria de regressão, não uma amostra estatística** do atendimento real. O 102 de 102 mostra que a Lia cumpre as regras nos casos desenhados, inclusive os adversariais, mas não garante comportamento em todos os casos. Novos cenários devem entrar a cada falha observada no piloto.
+- O cliente fictício e a base de conhecimento vão no prompt a cada chamada. Em produção, o envio de dados pessoais ao provedor de IA precisa de base legal, contrato e política de retenção (atividade P02 do Kanban).
 - Os limites de segurança do servidor estão descritos na seção 9.
 
 ---
