@@ -660,7 +660,7 @@ details.card2[open] .c2-arrow{transform:rotate(180deg)}
 <details class="card2" id="e1-rec"><summary class="c2-sum"><span class="c2-main"><span class="c2-t">Recomendação</span><span class="c2-p">Três frentes sobre a base dos planos das 8 unidades</span></span><span class="c2-k">3 frentes</span><span class="c2-arrow" aria-hidden="true"></span></summary><div class="c2-body blk"> <h3>Três frentes de atuação, sobre a base dos planos das 8 BUs</h3>
  <div class="fronts">
   <div class="f1"><b>Frente 1</b><h4>Os 11 temas estratégicos</h4><span class="u"><em id="rf1"></em> dos não resolvidos</span><p>Soluções compartilhadas, adaptadas a cada BU.</p></div>
-  <div class="f2"><b>Frente 2</b><h4>Conta Digital</h4><span class="u"><em id="rf2"></em> dos não resolvidos</span><p>Pix, Extrato, Erro App, Conta Bloqueada e Bloqueio de Saldo.</p></div>
+  <div class="f2"><b>Frente 2</b><h4>Conta Digital</h4><span class="u"><em id="rf2"></em> dos não resolvidos</span><p>Pix, Extrato, Erro App, Conta Bloqueada e Bloqueio de Saldo. É a BU com mais retrabalho (26,3% dos não resolvidos), e esses motivos só existem nela: por isso não entram nos 11 temas compartilhados.</p></div>
   <div class="f3"><b>Frente 3</b><h4>Investigar Solicitação de Empréstimo</h4><span class="u"><em>38%</em> da base recebida</span><p>Entender a medição antes de decidir.</p></div>
  </div>
  <div class="basef">Sustentação: o plano de foco de cada uma das 8 BUs · 44 motivos prioritários</div>
@@ -990,7 +990,7 @@ const T=D.tot;
  document.getElementById('fScatter').appendChild(s)})();
 
 /* 1.5 composição dos 44 + painel */
-const PROF={'Conta Digital':['Exclusiva','Maior retrabalho do banco e pior resolução média. Todos os motivos prioritários só existem nesta BU.','Frente própria (frente 2): Pix, Extrato, Erro App, Conta Bloqueada e Bloqueio de Saldo. Conta Bloqueada já tem jornada TO BE.'],
+const PROF={'Conta Digital':['Exclusiva','Maior retrabalho do banco (26,3% dos não resolvidos) e resolução de 67,1%, a menor entre as BUs com volume relevante (Investimentos tem 63,4%, mas só 148 atendimentos). Todos os motivos prioritários só existem nesta BU.','Frente própria (frente 2): Pix, Extrato, Erro App, Conta Bloqueada e Bloqueio de Saldo. Conta Bloqueada já tem jornada TO BE.'],
  'Crédito Pessoal':['Concentrada','Cópia de Contrato sozinha responde por 26% dos não resolvidos da BU. Cancelamento de Optante só existe aqui.','Cópia de Contrato pela solução compartilhada (11 temas); Cancelamento de Optante no plano da BU; investigar Solicitação de Empréstimo.'],
  'Crédito Folha':['Distribuída','O problema se divide entre temas de crédito: Antecipação de Parcelas, Proposta em Andamento e Parcelas Pagas.','Acompanhamento de proposta (padrão B) e acesso a documentos (padrão A); investigar Solicitação de Empréstimo.'],
  'Consignado':['Pulverizada','125 motivos: são necessários 9 para passar de 50%. Acordo e Desaverbar Margem resolvem só 57% e 59%.','Agrupar motivos por padrão de jornada, em vez de atacar um a um; investigar Solicitação de Empréstimo.'],

@@ -251,8 +251,14 @@ A robustez vale **para os cenários testados**, não para qualquer combinação.
 **Somadas a eles, três frentes transversais:**
 
 1. **Os 11 temas estratégicos**, com solução compartilhada entre as BUs.
-2. **Conta Digital**: Pix, Extrato, Erro no App, Conta Bloqueada e Bloqueio de Saldo.
+2. **Conta Digital** (14,4% dos não resolvidos): Pix, Extrato, Erro no App, Conta Bloqueada e Bloqueio de Saldo.
 3. **Investigação de Solicitação de Empréstimo**: validar as 3 hipóteses da seção 2.
+
+**Por que a Conta Digital é uma frente própria:**
+- **É a BU com mais retrabalho:** 36.175 não resolvidos, **26,3% do total**, contra 17,3% da segunda colocada (Crédito Folha).
+- **Seus 5 motivos de foco são exclusivos:** estão entre os 53 de maior impacto do banco, mas só existem nessa BU. Por isso não entram nos 11 temas, que são os compartilhados entre BUs. Sem uma frente própria, um quarto do retrabalho ficaria só no plano local.
+- **Juntos, pesam 14,4% dos não resolvidos** (19.751 casos), e incluem a **Conta Bloqueada**, com a pior resolução (57,2%) e o pior CSAT (61,0%) entre os motivos com 5.000+ atendimentos.
+- **Tem a menor resolução entre as BUs com volume relevante:** 67,1%. Investimentos tem 63,4%, mas só 148 atendimentos.
 
 ---
 
