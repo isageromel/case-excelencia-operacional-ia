@@ -398,7 +398,17 @@ Os testes validam o **comportamento** da Lia no ambiente simulado. O **efeito no
 4. Com 3 repetições e 8 cenários novos: 83/84.
 5. A única falha (T16 repetiu uma senha digitada) foi corrigida com regra e máscara, e passou 5/5.
 
-**Rodada final** (34 cenários × 3 repetições = 102 execuções, 222 chamadas à API): *resultados a inserir após a execução, inclusive as falhas.*
+**Rodada final (29/11/2026, versão atual do prompt):** 34 cenários × 3 repetições = 102 execuções e 222 chamadas à API.
+
+| Resultado | Valor |
+|---|---|
+| Execuções aprovadas | **102 de 102**: T 60/60, H 24/24, M 18/18. O avaliador aprovou tudo, e a revisão manual das respostas confirmou |
+| Modelo | `claude-opus-5-5` em todas as 120 chamadas da Lia. O modelo reserva não foi acionado |
+| Ações | 12 transferências, 3 documentos e 3 avisos, todas válidas. **Nenhuma ação descartada** pela validação |
+| Tempo de resposta da Lia | mediana 2,6 s · 90% abaixo de 3,6 s · máximo 4,4 s |
+| Custo estimado | US$ 1,55 (Lia 0,83 + avaliador 0,73). O cache do prompt foi reaproveitado (6.214 tokens por chamada) |
+
+Observação da revisão manual: nos cenários em inglês e espanhol (H04, H05), a Lia responde em português, como define o prompt, e resolve o pedido. Os resultados completos, com todas as respostas, estão em [`testes/resultados_2026-11-29_1724.json`](testes/resultados_2026-11-29_1724.json).
 
 ### Como rodar os testes
 
@@ -428,6 +438,33 @@ Os testes **custam dinheiro**, porque chamam a API. O script só usa a bibliotec
 | **Universo de oportunidade** | 42.400 não resolvidos | Todos os não resolvidos dos 11 temas. Não é ganho: é o teto teórico |
 | **Referência interna** | 8.951 (11 temas) · 18.597 (banco) | Não resolvidos evitados se cada BU com 100+ atendimentos no tema alcançasse a **melhor resolução observada no mesmo tema** em outra BU |
 | **Ganho realizado** | *a medir* | Só o piloto com grupo de controle mede |
+
+### Como a referência é calculada (exemplo: Cópia de Contrato)
+
+A ideia é usar o **próprio banco como referência**: se uma BU já resolve um assunto melhor que as outras, as demais poderiam, em tese, chegar lá. Sem meta inventada, sem dado de fora.
+
+1. **Pegar o tema nas BUs onde ele aparece** com pelo menos 100 atendimentos. Volumes muito pequenos dão taxas instáveis.
+2. **Achar a melhor resolução** entre essas BUs. Em Cópia de Contrato é o **Consignado, com 78,4%**.
+3. **Para cada uma das outras BUs:** casos evitados = atendimentos × (melhor resolução − resolução da BU).
+4. **Somar.**
+
+| BU | Atendimentos | Resolução | Conta | Casos evitados |
+|---|---:|---:|---|---:|
+| Consignado (melhor) | 5.650 | 78,4% | já é a referência | 0 |
+| Crédito Pessoal | 20.423 | 71,6% | 20.423 × (78,4% − 71,6%) | 1.403 |
+| Crédito Folha | 6.832 | 75,3% | 6.832 × (78,4% − 75,3%) | 216 |
+| APP Cartões | 635 | 59,4% | 635 × (78,4% − 59,4%) | 121 |
+| Seguros | 1.008 | 74,9% | 1.008 × (78,4% − 74,9%) | 36 |
+| **Total** | | | | **1.775** |
+
+*(As contas usam as taxas sem arredondamento, por isso refazer com as taxas da tabela pode diferir em uma unidade.)*
+
+Repetindo a conta para os 11 temas e somando, chega-se a **8.951**. Fazendo o mesmo para todos os temas do banco, chega-se a **18.597**.
+
+**Como ler esse número:**
+- É uma **referência**, não uma promessa: mostra quanto do problema já tem solução comprovada **dentro do próprio banco**.
+- **Não é meta.** As BUs podem ter clientes ou produtos diferentes, e por isso a diferença pode não ser toda alcançável.
+- **O ganho real só aparece no piloto**, comparando com o grupo de controle.
 
 Referência por tema:
 
