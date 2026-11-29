@@ -1,0 +1,8 @@
+# Segredos e arquivos locais: nunca vão para o repositório
+.env
+.env.*
+*.key
+testes/resultados_*.json
+__pycache__/
+.DS_Store
+v4data.json
