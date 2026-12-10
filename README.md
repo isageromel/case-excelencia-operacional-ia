@@ -1,3 +1,11 @@
+## 👉 [ABRIR O SITE DO CASE E CONVERSAR COM A LIA](https://isageromel.github.io/case-excelencia-operacional-ia/)
+
+**Link:** https://isageromel.github.io/case-excelencia-operacional-ia/ · **Kanban:** https://github.com/users/isageromel/projects/1
+
+> Abra pelo link acima. Se o código for colado em outro app ou aberto como arquivo, a página aparece, mas a Lia não responde: por segurança, ela só funciona no endereço publicado.
+
+---
+
 # Do dado à Lia
 
 **Case técnico · Especialista em Excelência Operacional e IA**
