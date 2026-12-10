@@ -1406,7 +1406,7 @@ async function send(text) {
     const txt = r.texto;
     render(txt, out, r.acoes); history.push({ role: "assistant", content: r.texto || txt });
     const o = optsFrom(txt); if (o) setOpts(o, true); else chipsMenu();
-  } catch (e) { out.innerHTML = `<span style="color:#d03b3b">⚠ ${esc(e.message || GENERIC)}</span>`; history.pop(); }
+  } catch (e) { const fora = location.hostname !== "isageromel.github.io"; out.innerHTML = fora ? `<span style="color:#d03b3b">⚠ Para conversar com a Lia, abra o site publicado: <a href="https://isageromel.github.io/case-excelencia-operacional-ia/" target="_blank" rel="noopener">isageromel.github.io/case-excelencia-operacional-ia/</a>. Por segurança, ela só responde a partir desse endereço.</span>` : `<span style="color:#d03b3b">⚠ ${esc(e.message || GENERIC)}</span>`; history.pop(); }
   finally { $("lcSend").disabled = false; }
 }
 window.liaSend = send;
